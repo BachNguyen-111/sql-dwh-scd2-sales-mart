@@ -2,7 +2,7 @@
 
 I built a data warehouse in SQL Server that takes raw sales data from two systems (CRM and ERP), cleans it, and turns it into a star schema you can actually analyze.
 
-I started from the [Data With Baraa](https://www.youtube.com/@datawithbaraa) SQL Data Warehouse tutorial, then rebuilt the Gold layer to work more like a real warehouse: it keeps product history, detects changes on its own, and loads everything in one safe transaction. Those changes are listed in [What I added](#what-i-added).
+**What's mine and what's from the course:** the Bronze and Silver layers and the CSV files come from the [Data With Baraa](https://www.youtube.com/@datawithbaraa) SQL Data Warehouse tutorial. The Gold layer is my own design. The tutorial builds Gold as views; I rebuilt it as tables with a load procedure that keeps product history (SCD Type 2), detects changes on its own, and loads everything in one transaction. Those changes are listed in [What I added](#what-i-added).
 
 ---
 
@@ -97,7 +97,7 @@ After the first setup, a normal reload is just the three `EXEC` lines in order: 
 ## Repository structure
 
 ```
-sql-data-warehouse-project/
+sql-dwh-scd2-sales-mart/
 ├── datasets/
 │   ├── source_crm/                 # customers, products, sales
 │   └── source_erp/                 # extra customer info, locations, product categories
@@ -118,6 +118,7 @@ sql-data-warehouse-project/
 │   ├── quality_checks_silver.sql
 │   ├── quality_checks_gold.sql
 │   └── test_scd2_products.sql      # SCD Type 2 demo
+├── .gitattributes
 ├── LICENSE
 └── README.md
 ```
