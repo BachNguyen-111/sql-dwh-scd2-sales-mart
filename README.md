@@ -18,7 +18,7 @@ The warehouse follows the Medallion architecture, with three layers:
 | **Silver** | Cleaned and standardized data | Truncate and insert (`silver.load_silver`) |
 | **Gold** | Business-ready star schema | Stored procedure that keeps history (`gold.load_gold`) |
 
-How data moves from each source table to the final model: [data flow](docs/data_flow.png) · [how the source tables connect](docs/data_intergration.drawio.png)
+How data moves from each source table to the final model: [data flow](docs/data_flow.png) · [how the source tables connect](docs/data_integration.drawio.png)
 
 ---
 
@@ -104,7 +104,7 @@ sql-dwh-scd2-sales-mart/
 ├── docs/
 │   ├── data_architecture.png       # the layers
 │   ├── data_flow.png               # how each table moves through the layers
-│   ├── data_intergration.drawio.png  # how the source tables connect
+│   ├── data_integration.drawio.png # how the source tables connect
 │   ├── data_model.png              # the star schema
 │   ├── ETL.png                     # ETL methods used in this project
 │   ├── data_catalog.md             # every Gold column explained
